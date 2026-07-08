@@ -2,58 +2,73 @@
 <html lang="es">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Dirección de Género, Diversidades e Inclusión - UDA</title>
   <style>
-    /* Fondo con un degradado sutil de tonos pasteles inclusivos (lavanda y rosa tenue) */
+    /* Estilos globales enfocados en dispositivos móviles */
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent; /* Elimina el recuadro azul al tocar en pantallas táctiles */
+    }
+
     body {
       display: flex;
       flex-direction: column;
       justify-content: center;
       align-items: center;
       height: 100vh;
+      height: -webkit-fill-available; /* Arregla el bug de altura en el navegador Safari de iPhone */
       margin: 0;
+      padding: 20px;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: linear-gradient(135deg, #f5f0f9 0%, #fdf6f6 100%);
-      color: #5d4a66; /* Un tono púrpura oscuro atenuado para el texto */
+      /* Degradado suave con la paleta de colores de género y diversidad */
+      background: linear-gradient(135deg, #f3eef7 0%, #fbf5f5 100%);
+      color: #5d4a66;
+      overflow: hidden; /* Evita desplazamientos innecesarios en el teléfono */
     }
 
     .container {
       text-align: center;
-      max-width: 90%;
-      padding: 20px;
+      width: 100%;
+      max-width: 400px; /* Tamaño ideal de lectura para la pantalla de un móvil */
+      padding: 30px 20px;
+      border-radius: 16px;
     }
 
-    /* Logo institucional centrado y con tamaño controlado */
+    /* Redimensionamiento seguro del logo de la UDA en móviles */
     .logo-uda {
-      max-width: 180px;
+      width: 100%;
+      max-width: 160px;
       height: auto;
       margin-bottom: 25px;
+      display: inline-block;
     }
 
     .titulo-direccion {
-      font-size: 1.3rem;
+      font-size: 1.15rem;
       font-weight: 600;
-      margin-bottom: 30px;
+      line-height: 1.5;
+      margin: 0 auto 35px auto;
       color: #4a3753;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.3px;
+      max-width: 280px; /* Envuelve el texto elegantemente en dos o tres líneas en el celular */
     }
 
-    /* Animación de carga con un tono lila/violeta pastel tenue */
+    /* Animación de carga fluida (Lila pastel) */
     .lds-ring {
       display: inline-block;
       position: relative;
-      width: 60px;
-      height: 60px;
+      width: 56px;
+      height: 56px;
     }
     .lds-ring div {
       box-sizing: border-box;
       display: block;
       position: absolute;
-      width: 48px;
-      height: 48px;
+      width: 44px;
+      height: 44px;
       margin: 6px;
-      border: 4px solid #b39ddb; /* Morado/Lila tenue pastel */
+      border: 4px solid #b39ddb; /* Tono violeta/lila tenue */
       border-radius: 50%;
       animation: lds-ring 1.2s cubic-bezier(0.5, 0, 0.5, 1) infinite;
       border-color: #b39ddb transparent transparent transparent;
@@ -61,19 +76,20 @@
     .lds-ring div:nth-child(1) { animation-delay: -0.45s; }
     .lds-ring div:nth-child(2) { animation-delay: -0.3s; }
     .lds-ring div:nth-child(3) { animation-delay: -0.15s; }
+    
     @keyframes lds-ring {
       0% { transform: rotate(0deg); }
       100% { transform: rotate(360deg); }
     }
 
     .mensaje-carga {
-      margin-top: 15px;
-      font-size: 1rem;
+      margin-top: 20px;
+      font-size: 0.95rem;
       font-weight: 400;
       color: #7e6b83;
     }
 
-    /* Puntos suspensivos animados para el signo de carga */
+    /* Puntos suspensivos animados por CSS */
     .puntos::after {
       content: '.';
       animation: puntos-anim 1.5s steps(5, end) infinite;
@@ -89,23 +105,20 @@
 <body>
 
   <div class="container">
-    <!-- Logo Institucional UDA -->
     <img src="https://uda.cl/wp-content/uploads/2024/04/logo-corp-color-small.png" alt="Logo UDA" class="logo-uda">
     
-    <!-- Identificación de la Dirección -->
     <div class="titulo-direccion">Dirección de Género, Diversidades e Inclusión</div>
     
-    <!-- Signo de carga -->
     <div class="lds-ring"><div></div><div></div><div></div><div></div></div>
     
-    <!-- Mensaje dinámico -->
     <div class="mensaje-carga" id="status-text">Redireccionando<span class="puntos"></span></div>
   </div>
 
   <script>
-    // Tu última URL de implementación de Google Apps Script
+    // Tu URL activa de Google Apps Script
     const AS_URL_BASE = "https://script.google.com/macros/s/AKfycbwZXR5UzJcYPLuU--B2ibPUob72xj2uZaVmhxs191ITLLwTSxcgdz_uDeJ8Z5DV0b-zrg/exec";
     
+    // Extracción segura del parámetro de la URL
     var url = document.location.href;
     var k = url.substr(url.lastIndexOf("k=")+2);
     
@@ -113,18 +126,17 @@
       fetch(AS_URL_BASE + '?k=' + k)
       .then(r => r.text())
       .then((r) => {
-        console.log("URL recibida:", r);
+        console.log("URL de destino:", r);
         if(r && r.trim() !== ""){
           document.location.replace(r);
         } else {
-          // Si el código QR no existe en el Excel
-          document.getElementById("status-text").innerText = "El enlace no se encuentra disponible o ha expirado.";
+          document.getElementById("status-text").innerText = "El enlace no está disponible o ha expirado.";
           document.querySelector(".lds-ring").style.display = "none";
         }
       })
       .catch(err => {
         console.log("Error:", err);
-        document.getElementById("status-text").innerText = "Error de conexión. Por favor, intente escanear nuevamente.";
+        document.getElementById("status-text").innerText = "Problema de conexión. Intente escanear nuevamente.";
       })
     } else {
       document.getElementById("status-text").innerText = "Código de redirección no detectado.";
