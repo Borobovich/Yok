@@ -1,19 +1,110 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
   <meta charset="utf-8">
-  <title>Redireccionando...</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dirección de Género, Diversidades e Inclusión - UDA</title>
   <style>
-    /* Aquí puedes pegar el CSS de tu animación .lds-ring si lo tienes */
+    /* Fondo con un degradado sutil de tonos pasteles inclusivos (lavanda y rosa tenue) */
+    body {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: linear-gradient(135deg, #f5f0f9 0%, #fdf6f6 100%);
+      color: #5d4a66; /* Un tono púrpura oscuro atenuado para el texto */
+    }
+
+    .container {
+      text-align: center;
+      max-width: 90%;
+      padding: 20px;
+    }
+
+    /* Logo institucional centrado y con tamaño controlado */
+    .logo-uda {
+      max-width: 180px;
+      height: auto;
+      margin-bottom: 25px;
+    }
+
+    .titulo-direccion {
+      font-size: 1.3rem;
+      font-weight: 600;
+      margin-bottom: 30px;
+      color: #4a3753;
+      letter-spacing: 0.5px;
+    }
+
+    /* Animación de carga con un tono lila/violeta pastel tenue */
+    .lds-ring {
+      display: inline-block;
+      position: relative;
+      width: 60px;
+      height: 60px;
+    }
+    .lds-ring div {
+      box-sizing: border-box;
+      display: block;
+      position: absolute;
+      width: 48px;
+      height: 48px;
+      margin: 6px;
+      border: 4px solid #b39ddb; /* Morado/Lila tenue pastel */
+      border-radius: 50%;
+      animation: lds-ring 1.2s cubic-bezier(0.5, 0, 0.5, 1) infinite;
+      border-color: #b39ddb transparent transparent transparent;
+    }
+    .lds-ring div:nth-child(1) { animation-delay: -0.45s; }
+    .lds-ring div:nth-child(2) { animation-delay: -0.3s; }
+    .lds-ring div:nth-child(3) { animation-delay: -0.15s; }
+    @keyframes lds-ring {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .mensaje-carga {
+      margin-top: 15px;
+      font-size: 1rem;
+      font-weight: 400;
+      color: #7e6b83;
+    }
+
+    /* Puntos suspensivos animados para el signo de carga */
+    .puntos::after {
+      content: '.';
+      animation: puntos-anim 1.5s steps(5, end) infinite;
+    }
+    @keyframes puntos-anim {
+      0%, 20% { content: '.'; }
+      40% { content: '..'; }
+      60% { content: '...'; }
+      80%, 100% { content: ''; }
+    }
   </style>
 </head>
 <body>
 
-  <div class="lds-ring"><div></div><div></div><div></div><div></div></div>
+  <div class="container">
+    <!-- Logo Institucional UDA -->
+    <img src="https://uda.cl/wp-content/uploads/2024/04/logo-corp-color-small.png" alt="Logo UDA" class="logo-uda">
+    
+    <!-- Identificación de la Dirección -->
+    <div class="titulo-direccion">Dirección de Género, Diversidades e Inclusión</div>
+    
+    <!-- Signo de carga -->
+    <div class="lds-ring"><div></div><div></div><div></div><div></div></div>
+    
+    <!-- Mensaje dinámico -->
+    <div class="mensaje-carga" id="status-text">Redireccionando<span class="puntos"></span></div>
+  </div>
 
   <script>
-    // URL ACTUALIZADA CON TU NUEVA IMPLEMENTACIÓN
-    const AS_URL_BASE = "https://script.google.com/macros/s/AKfycbwz2_vZAppyjtQxp3AdMFQ3rlFmHM6ZZiARw0D41tVdoFlc3WzB3muNh9LbrfmeaO6ZmQ/exec";
+    // Tu última URL de implementación de Google Apps Script
+    const AS_URL_BASE = "https://script.google.com/macros/s/AKfycbwZXR5UzJcYPLuU--B2ibPUob72xj2uZaVmhxs191ITLLwTSxcgdz_uDeJ8Z5DV0b-zrg/exec";
     
     var url = document.location.href;
     var k = url.substr(url.lastIndexOf("k=")+2);
@@ -22,14 +113,22 @@
       fetch(AS_URL_BASE + '?k=' + k)
       .then(r => r.text())
       .then((r) => {
-        console.log("URL de destino recibida:", r);
+        console.log("URL recibida:", r);
         if(r && r.trim() !== ""){
           document.location.replace(r);
         } else {
-          console.log("No se encontró una URL válida para la clave: " + k);
+          // Si el código QR no existe en el Excel
+          document.getElementById("status-text").innerText = "El enlace no se encuentra disponible o ha expirado.";
+          document.querySelector(".lds-ring").style.display = "none";
         }
       })
-      .catch(err => console.log("Error en la petición:", err))
+      .catch(err => {
+        console.log("Error:", err);
+        document.getElementById("status-text").innerText = "Error de conexión. Por favor, intente escanear nuevamente.";
+      })
+    } else {
+      document.getElementById("status-text").innerText = "Código de redirección no detectado.";
+      document.querySelector(".lds-ring").style.display = "none";
     }
   </script>
   
