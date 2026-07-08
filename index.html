@@ -2,33 +2,36 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title></title>
+  <title>Redireccionando...</title>
   <style>
-  </head>
-  <body>
+    /* Aquí puedes pegar el CSS de tu animación .lds-ring si lo tienes */
+  </style>
+</head>
+<body>
+
+  <div class="lds-ring"><div></div><div></div><div></div><div></div></div>
+
   <script>
-    const AS_URL_BASE = "https://script.google.com/macros/s/AKfycbwZXR5UzJcYPLuU--B2ibPUob72xj2uZaVmhxs191ITLLwTSxcgdz_uDeJ8Z5DV0b-zrg/exec";
+    // URL ACTUALIZADA CON TU NUEVA IMPLEMENTACIÓN
+    const AS_URL_BASE = "https://script.google.com/macros/s/AKfycbwz2_vZAppyjtQxp3AdMFQ3rlFmHM6ZZiARw0D41tVdoFlc3WzB3muNh9LbrfmeaO6ZmQ/exec";
     
     var url = document.location.href;
     var k = url.substr(url.lastIndexOf("k=")+2);
     
     if(k){
-      fetch(AS_URL_BASE+'?k='+k)
+      fetch(AS_URL_BASE + '?k=' + k)
       .then(r => r.text())
       .then((r) => {
-        console.log(r);
-        //document.write(r);
-        if(r){
+        console.log("URL de destino recibida:", r);
+        if(r && r.trim() !== ""){
           document.location.replace(r);
+        } else {
+          console.log("No se encontró una URL válida para la clave: " + k);
         }
       })
-      .catch(err => console.log(err))
+      .catch(err => console.log("Error en la petición:", err))
     }
-
   </script>
-  
-  <div class="lds-ring"><div></div><div></div><div></div><div></div></div>
-  
   
 </body>
 </html>
